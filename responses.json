@@ -1,0 +1,22 @@
+{
+  "ask_about_product": [
+    "Our product is top-notch and has excellent reviews !\n",
+    "You can find all product details on our website.\n"
+  ],
+  "technical_support": [
+    "Please, visit our technical support page for detailed assistance.\n",
+    "You can also call our tech support helpline for immeddiate help.\n"
+  ],
+  "about_returns": [
+    "We have a 30-day return policy.\n",
+    "Please, ensure the product is in its original condition when returning.\n"
+  ],
+  "general_query": [
+    "How can I assist you further ?\n",
+    "Is there anything else you'd like to know ?\n"
+  ],
+  "no_match_intent": [
+    "I'm sorry. I didn't quite understand that. Can you please rephrase?\n",
+    "My apologies, can you provide more details ?\n"
+  ]
+}

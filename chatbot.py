@@ -1,11 +1,14 @@
 import random
 import re
+import json
 
 class SupportBot:
     negative_res = ("no","nope","nay","not a chance","sorry")
     exit_commands = ("quit","pause","exit","goodbye","bye","farewell")
 
     def __init__(self):
+        with open('responses.json', 'r') as f:
+            self.responses_data = json.load(f)
         self.support_responses = {
             'ask_about_product': r'.*\s*product.*',
             'technical_support': r'.*technical.*support.*',
@@ -48,34 +51,19 @@ class SupportBot:
         return self.no_match_intent()
 
     def ask_about_product(self):
-        responses = ("Our product is top-notch and has excellent reviews !\n",
-                "You can find all product details on our website.\n"
-            )
-        return random.choice(responses)
+        return random.choice(self.responses_data['ask_about_product'])
 
     def technical_support(self):
-        responses = ("Please, visit our technical support page for detailed assistance.\n",
-                "You can also call our tech support helpline for immeddiate help.\n"
-            )
-        return random.choice(responses)
+        return random.choice(self.responses_data['technical_support'])
 
     def about_returns(self):
-        responses = ("We have a 30-day return policy.\n",
-                "Please, ensure the product is in its original condition when returning.\n"
-            )
-        return random.choice(responses)    
+        return random.choice(self.responses_data['about_returns'])    
 
     def general_query(self):
-        responses = ("How can I assist you further ?\n",
-                "Is there anything else you'd like to know ?\n"
-            )
-        return random.choice(responses)
+        return random.choice(self.responses_data['general_query'])
 
     def no_match_intent(self):
-        responses = ("I'm sorry. I didn't quite understand that. Can you please rephrase?\n",
-                "My apologies, can you provide more details ?\n"
-            )
-        return random.choice(responses)
+        return random.choice(self.responses_data['no_match_intent'])
 
 bot = SupportBot()
 bot.greet()
