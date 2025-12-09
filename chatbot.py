@@ -48,6 +48,13 @@ class SupportBot:
                 return True
             return False
 
+    def __str__(self):
+        methods = [method for method in dir(self) if callable(getattr(self, method)) and not method.startswith('_')]
+        return f"SupportBot\nMethods: {', '.join(methods)}"
+
+    def __repr__(self):
+        return f"SupportBot(responses_loaded={len(self.responses_data) if self.responses_data else 0})"
+
     def chat(self):
         try:
             reply = input("Please, tell me your query: ").lower()
