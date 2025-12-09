@@ -1,6 +1,8 @@
 import random
 import re
 import json
+import matplotlib.pyplot as plt
+from collections import Counter
 
 class SupportBot:
     negative_res = ("no","nope","nay","not a chance","sorry")
@@ -26,6 +28,7 @@ class SupportBot:
             'about_returns': r'.*\s*returnpolicy.*',
             'general_query': r'.*how.*help.*'
         }
+        self.responses_history = []
 
 
     def greet(self):
@@ -84,42 +87,78 @@ class SupportBot:
 
     def ask_about_product(self):
         try:
-            return random.choice(self.responses_data['ask_about_product'])
+            response = random.choice(self.responses_data['ask_about_product'])
+            self.responses_history.append(response)
+            return response
         except (KeyError, IndexError) as e:
             print(f"Error: Missing data for 'ask_about_product'. {e}")
             return "Sorry, an error occurred.\n"
 
     def technical_support(self):
         try:
-            return random.choice(self.responses_data['technical_support'])
+            response = random.choice(self.responses_data['technical_support'])
+            self.responses_history.append(response)
+            return response
         except (KeyError, IndexError) as e:
             print(f"Error: Missing data for 'technical_support'. {e}")
             return "Sorry, an error occurred.\n"
 
     def about_returns(self):
         try:
-            return random.choice(self.responses_data['about_returns'])
+            response = random.choice(self.responses_data['about_returns'])
+            self.responses_history.append(response)
+            return response
         except (KeyError, IndexError) as e:
             print(f"Error: Missing data for 'about_returns'. {e}")
             return "Sorry, an error occurred.\n"    
 
     def general_query(self):
         try:
-            return random.choice(self.responses_data['general_query'])
+            response = random.choice(self.responses_data['general_query'])
+            self.responses_history.append(response)
+            return response
         except (KeyError, IndexError) as e:
             print(f"Error: Missing data for 'general_query'. {e}")
             return "Sorry, an error occurred.\n"
 
     def no_match_intent(self):
         try:
-            return random.choice(self.responses_data['no_match_intent'])
+            response = random.choice(self.responses_data['no_match_intent'])
+            self.responses_history.append(response)
+            return response
         except (KeyError, IndexError) as e:
             print(f"Error: Missing data for 'no_match_intent'. {e}")
             return "Sorry, an error occurred.\n"
 
+    def plot_responses_histogram(self):
+        try:
+            if not self.responses_history:
+                print("No responses to display. The history is empty.")
+                return
+            
+            response_counts = Counter(self.responses_history)
+            responses = [resp.strip() for resp in response_counts.keys()]
+            counts = list(response_counts.values())
+            
+            plt.figure(figsize=(12, 6))
+            plt.bar(range(len(responses)), counts, color='skyblue', edgecolor='navy')
+            plt.xlabel('Responses', fontsize=12)
+            plt.ylabel('Number of Times', fontsize=12)
+            plt.title('Histogram of Bot Responses', fontsize=14, fontweight='bold')
+            plt.xticks(range(len(responses)), [f"Response {i+1}" for i in range(len(responses))], rotation=45)
+            plt.tight_layout()
+            
+            for i, count in enumerate(counts):
+                plt.text(i, count + 0.1, str(count), ha='center', va='bottom')
+            
+            plt.show()
+        except Exception as e:
+            print(f"Error generating histogram: {e}")
+
 bot = SupportBot()
 try:
     bot.greet()
+    bot.plot_responses_histogram()
 except Exception as e:
     print(f"Fatal error: {e}")
     exit(1)
