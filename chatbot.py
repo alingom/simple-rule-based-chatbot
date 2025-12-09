@@ -7,8 +7,19 @@ class SupportBot:
     exit_commands = ("quit","pause","exit","goodbye","bye","farewell")
 
     def __init__(self):
-        with open('responses.json', 'r') as f:
-            self.responses_data = json.load(f)
+        try:
+            with open('responses.json', 'r', encoding='utf-8') as f:
+                self.responses_data = json.load(f)
+        except FileNotFoundError:
+            print("Error: The file 'responses.json' was not found.")
+            exit(1)
+        except json.JSONDecodeError:
+            print("Error: The file 'responses.json' is not valid JSON.")
+            exit(1)
+        except Exception as e:
+            print(f"Error loading file: {e}")
+            exit(1)
+        
         self.support_responses = {
             'ask_about_product': r'.*\s*product.*',
             'technical_support': r'.*technical.*support.*',
@@ -18,12 +29,17 @@ class SupportBot:
 
 
     def greet(self):
-        self.name = input("Hello! Welcome to our customer support. What's your name?\n")
-        will_help = input(f"Hi {self.name}, how can I assist you today?\n")
-        if will_help in self.negative_res:
-            print("Alright have a great day !")
-            return
-        self.chat()
+        try:
+            self.name = input("Hello! Welcome to our customer support. What's your name?\n")
+            will_help = input(f"Hi {self.name}, how can I assist you today?\n")
+            if will_help in self.negative_res:
+                print("Alright have a great day !")
+                return
+            self.chat()
+        except KeyboardInterrupt:
+            print("\nThank you for using our support. Goodbye!")
+        except Exception as e:
+            print(f"An error occurred: {e}")
 
     def make_exit(self, reply):
         for command in self.exit_commands:
@@ -33,37 +49,70 @@ class SupportBot:
             return False
 
     def chat(self):
-        reply = input("Please, tell me your query: ").lower()
-        while not self.make_exit(reply):
-            reply = input(self.match_reply(reply))
+        try:
+            reply = input("Please, tell me your query: ").lower()
+            while not self.make_exit(reply):
+                reply = input(self.match_reply(reply))
+        except KeyboardInterrupt:
+            print("\nThank you for reaching out. Have a great day !")
+        except Exception as e:
+            print(f"An error occurred during chat: {e}")
 
     def match_reply(self, reply):
-        for intent, regex_pattern in self.support_responses.items():
-            found_match = re.search(regex_pattern, reply)
-            if found_match and intent == 'ask_about_product':
-                return self.ask_about_product()
-            elif found_match and intent == 'technical_support':
-                return self.technical_support()
-            elif found_match and intent == 'about_returns':
-                return self.about_returns()
-            elif found_match and intent == 'general_query':
-                return self.general_query()
-        return self.no_match_intent()
+        try:
+            for intent, regex_pattern in self.support_responses.items():
+                found_match = re.search(regex_pattern, reply)
+                if found_match and intent == 'ask_about_product':
+                    return self.ask_about_product()
+                elif found_match and intent == 'technical_support':
+                    return self.technical_support()
+                elif found_match and intent == 'about_returns':
+                    return self.about_returns()
+                elif found_match and intent == 'general_query':
+                    return self.general_query()
+            return self.no_match_intent()
+        except Exception as e:
+            print(f"Error during matching: {e}")
+            return self.no_match_intent()
 
     def ask_about_product(self):
-        return random.choice(self.responses_data['ask_about_product'])
+        try:
+            return random.choice(self.responses_data['ask_about_product'])
+        except (KeyError, IndexError) as e:
+            print(f"Error: Missing data for 'ask_about_product'. {e}")
+            return "Sorry, an error occurred.\n"
 
     def technical_support(self):
-        return random.choice(self.responses_data['technical_support'])
+        try:
+            return random.choice(self.responses_data['technical_support'])
+        except (KeyError, IndexError) as e:
+            print(f"Error: Missing data for 'technical_support'. {e}")
+            return "Sorry, an error occurred.\n"
 
     def about_returns(self):
-        return random.choice(self.responses_data['about_returns'])    
+        try:
+            return random.choice(self.responses_data['about_returns'])
+        except (KeyError, IndexError) as e:
+            print(f"Error: Missing data for 'about_returns'. {e}")
+            return "Sorry, an error occurred.\n"    
 
     def general_query(self):
-        return random.choice(self.responses_data['general_query'])
+        try:
+            return random.choice(self.responses_data['general_query'])
+        except (KeyError, IndexError) as e:
+            print(f"Error: Missing data for 'general_query'. {e}")
+            return "Sorry, an error occurred.\n"
 
     def no_match_intent(self):
-        return random.choice(self.responses_data['no_match_intent'])
+        try:
+            return random.choice(self.responses_data['no_match_intent'])
+        except (KeyError, IndexError) as e:
+            print(f"Error: Missing data for 'no_match_intent'. {e}")
+            return "Sorry, an error occurred.\n"
 
 bot = SupportBot()
-bot.greet()
+try:
+    bot.greet()
+except Exception as e:
+    print(f"Fatal error: {e}")
+    exit(1)
