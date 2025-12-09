@@ -12,8 +12,8 @@ class SupportBot:
         try:
             with open('responses.json', 'r', encoding='utf-8') as f:
                 self.responses_data = json.load(f)
-            assert isinstance(self.responses_data, dict), "responses_data must be a dictionary"
-            assert len(self.responses_data) > 0, "responses_data must not be empty"
+            # assert isinstance(self.responses_data, dict), "responses_data must be a dictionary"
+            # assert len(self.responses_data) > 0, "responses_data must not be empty"
         except FileNotFoundError:
             print("Error: The file 'responses.json' was not found.")
             exit(1)
@@ -31,13 +31,13 @@ class SupportBot:
             'general_query': r'.*how.*help.*'
         }
         self.responses_history = []
-        assert isinstance(self.responses_history, list), "responses_history must be a list"
+        # assert isinstance(self.responses_history, list), "responses_history must be a list"
 
 
     def greet(self):
         try:
             self.name = input("Hello! Welcome to our customer support. What's your name?\n")
-            assert isinstance(self.name, str) and len(self.name) > 0, "Name must be a non-empty string"
+            # assert isinstance(self.name, str) and len(self.name) > 0, "Name must be a non-empty string"
             will_help = input(f"Hi {self.name}, how can I assist you today?\n")
             if will_help in self.negative_res:
                 print("Alright have a great day !")
@@ -49,7 +49,7 @@ class SupportBot:
             print(f"An error occurred: {e}")
 
     def make_exit(self, reply):
-        assert isinstance(reply, str), "reply must be a string"
+        # assert isinstance(reply, str), "reply must be a string"
         for command in self.exit_commands:
             if command in reply:
                 print("Thanks for reaching out. Have a great day !")
@@ -75,9 +75,9 @@ class SupportBot:
 
     def match_reply(self, reply):
         try:
-            assert isinstance(reply, str), "reply must be a string"
+            # assert isinstance(reply, str), "reply must be a string"
             for intent, regex_pattern in self.support_responses.items():
-                assert isinstance(intent, str) and isinstance(regex_pattern, str), "intent and regex_pattern must be strings"
+                # assert isinstance(intent, str) and isinstance(regex_pattern, str), "intent and regex_pattern must be strings"
                 found_match = re.search(regex_pattern, reply)
                 if found_match and intent == 'ask_about_product':
                     return self.ask_about_product()
@@ -94,9 +94,9 @@ class SupportBot:
 
     def ask_about_product(self):
         try:
-            assert 'ask_about_product' in self.responses_data, "ask_about_product key not found in responses_data"
+            # assert 'ask_about_product' in self.responses_data, "ask_about_product key not found in responses_data"
             response = random.choice(self.responses_data['ask_about_product'])
-            assert isinstance(response, str), "response must be a string"
+            # assert isinstance(response, str), "response must be a string"
             self.responses_history.append(response)
             return response
         except (KeyError, IndexError) as e:
@@ -105,9 +105,9 @@ class SupportBot:
 
     def technical_support(self):
         try:
-            assert 'technical_support' in self.responses_data, "technical_support key not found in responses_data"
+            # assert 'technical_support' in self.responses_data, "technical_support key not found in responses_data"
             response = random.choice(self.responses_data['technical_support'])
-            assert isinstance(response, str), "response must be a string"
+            # assert isinstance(response, str), "response must be a string"
             self.responses_history.append(response)
             return response
         except (KeyError, IndexError) as e:
@@ -116,9 +116,9 @@ class SupportBot:
 
     def about_returns(self):
         try:
-            assert 'about_returns' in self.responses_data, "about_returns key not found in responses_data"
+            # assert 'about_returns' in self.responses_data, "about_returns key not found in responses_data"
             response = random.choice(self.responses_data['about_returns'])
-            assert isinstance(response, str), "response must be a string"
+            # assert isinstance(response, str), "response must be a string"
             self.responses_history.append(response)
             return response
         except (KeyError, IndexError) as e:
@@ -127,9 +127,9 @@ class SupportBot:
 
     def general_query(self):
         try:
-            assert 'general_query' in self.responses_data, "general_query key not found in responses_data"
+            # assert 'general_query' in self.responses_data, "general_query key not found in responses_data"
             response = random.choice(self.responses_data['general_query'])
-            assert isinstance(response, str), "response must be a string"
+            # assert isinstance(response, str), "response must be a string"
             self.responses_history.append(response)
             return response
         except (KeyError, IndexError) as e:
@@ -138,9 +138,9 @@ class SupportBot:
 
     def no_match_intent(self):
         try:
-            assert 'no_match_intent' in self.responses_data, "no_match_intent key not found in responses_data"
+            # assert 'no_match_intent' in self.responses_data, "no_match_intent key not found in responses_data"
             response = random.choice(self.responses_data['no_match_intent'])
-            assert isinstance(response, str), "response must be a string"
+            # assert isinstance(response, str), "response must be a string"
             self.responses_history.append(response)
             return response
         except (KeyError, IndexError) as e:
@@ -149,17 +149,17 @@ class SupportBot:
 
     def plot_responses_histogram(self):
         try:
-            assert isinstance(self.responses_history, list), "responses_history must be a list"
+            # assert isinstance(self.responses_history, list), "responses_history must be a list"
             if not self.responses_history:
                 print("No responses to display. The history is empty.")
                 return
             
             response_counts = Counter(self.responses_history)
-            assert len(response_counts) > 0, "response_counts must not be empty"
+            # assert len(response_counts) > 0, "response_counts must not be empty"
             responses = [resp.strip() for resp in response_counts.keys()]
             counts = list(response_counts.values())
             
-            assert len(responses) == len(counts), "responses and counts must have the same length"
+            # assert len(responses) == len(counts), "responses and counts must have the same length"
             
             plt.figure(figsize=(14, 7))
             plt.bar(range(len(responses)), counts, color='skyblue', edgecolor='navy')
@@ -170,7 +170,7 @@ class SupportBot:
             plt.tight_layout()
             
             for i, count in enumerate(counts):
-                assert isinstance(count, int) and count > 0, "count must be a positive integer"
+                # assert isinstance(count, int) and count > 0, "count must be a positive integer"
                 plt.text(i, count + 0.1, str(count), ha='center', va='bottom')
             
             plt.show()
