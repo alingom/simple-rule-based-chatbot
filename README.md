@@ -15,8 +15,8 @@ A production-ready Python chatbot with intelligent keyword scoring and dual inte
 
 ```
 final_project/
-├── chatbot.py              # Core logic (276 lines)
-├── streamlit_app.py        # Web interface (213 lines)
+├── chatbot.py              # Core logic
+├── streamlit_app.py        # Web interface
 ├── responses.json          # 65+ response templates
 ├── test_chatbot.py         # 39 tests
 ├── requirements.txt        # Dependencies
@@ -99,31 +99,10 @@ End with: `quit` | `exit` | `bye` | `goodbye` | `farewell` | `pause`
 | Port in use | `streamlit run streamlit_app.py --server.port 8502` |
 | Tests fail | `python -m unittest test_chatbot -v` |
 
-## 🎉 Status
-
-✅ **Complete & Production Ready**
-- ✅ All features implemented
-- ✅ 39/39 tests passing
-- ✅ Both interfaces functional
-- ✅ Documentation complete
-
-## 📚 Documentation
-
-- **QUICKSTART.md** - 5-minute setup guide
-- **SUMMARY.md** - Full project overview
-- **CONTRIBUTING.md** - Development guidelines
-- **CHANGELOG.md** - Version history
-
 ## 🚀 Get Started
 
 ```bash
 streamlit run streamlit_app.py
-```
-
-or you can use the terminal with :
-
-```bash
-python chatbot.py
 ```
 
 **Status:** ✅ Ready to use!
