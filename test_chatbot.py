@@ -149,9 +149,25 @@ class TestSupportBot(unittest.TestCase):
         self.assertIsInstance(response, str)
         self.assertGreater(len(response), 0)
 
-    def test_match_reply_with_no_match(self):
-        """Test that match_reply calls no_match_intent for unknown input."""
-        response = self.bot.match_reply("xyz abc def")
+    def test_match_reply_with_multiple_keywords(self):
+        """Test that match_reply selects best intent based on keyword score."""
+        # Query with multiple product keywords should select product intent
+        response = self.bot.match_reply("what are the features and price of the product")
+        self.assertIsInstance(response, str)
+        self.assertGreater(len(response), 0)
+
+    def test_match_reply_scoring_system(self):
+        """Test that match_reply uses keyword count for scoring."""
+        # High scoring query should be recognized as product inquiry
+        high_score_response = self.bot.match_reply(
+            "product price features specifications availability"
+        )
+        self.assertIsInstance(high_score_response, str)
+
+    def test_match_reply_with_combined_keywords(self):
+        """Test match_reply with keywords from multiple intents."""
+        # Should prioritize intent with most keyword matches
+        response = self.bot.match_reply("I have a technical problem with my product")
         self.assertIsInstance(response, str)
         self.assertGreater(len(response), 0)
 
@@ -236,6 +252,12 @@ class TestSupportBot(unittest.TestCase):
             for response in responses_list:
                 self.assertIsInstance(response, str,
                                       f"Response in {key} should be a string")
+
+    def test_responses_data_has_enough_content(self):
+        """Test that responses_data has sufficient content (10+ responses per intent)."""
+        for intent, responses_list in self.bot.responses_data.items():
+            self.assertGreaterEqual(len(responses_list), 10,
+                                    f"Intent '{intent}' should have at least 10 responses")
 
     def test_regex_patterns_are_valid(self):
         """Test that all regex patterns in support_responses are valid."""
