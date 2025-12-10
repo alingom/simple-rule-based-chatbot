@@ -120,4 +120,10 @@ End with: `quit` | `exit` | `bye` | `goodbye` | `farewell` | `pause`
 streamlit run streamlit_app.py
 ```
 
+or you can use the terminal with :
+
+```bash
+python chatbot.py
+```
+
 **Status:** ✅ Ready to use!
